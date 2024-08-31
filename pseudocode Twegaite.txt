@@ -1,0 +1,48 @@
+Write python code
+GUI framework ttkbootstrap
+
+Application 
+Main window of the application has a main frame that floats in the middle of the window when stretched.
+
+All widgets have a padding equal x = 10, y =10
+
+	ROW 0
+	Main frame displays an image banner at the top row 0
+
+
+	ROW1
+	row 1, column 0 of the main frame has a second frame inside the main frame. The second frame contains
+
+	USER ENTRY
+	System creates random number called "USERID".
+		USERID displays in Entry widget
+
+		second frame has widgets for 	
+			First Name, 
+			Last name, 
+			Phone number,
+			Address.
+	in the second frame under the Address widget, 
+		second frame, row 5, button called "SUBMIT" that save user information in a SQLite database,
+		clears all the entry widgets and creates a new USERID
+	
+	row 1, column 1 of the main frame has a third frame inside the main frame. The third frame contains
+		third frame, row 0, entry widget for USERID
+		third frame, row 1, text widget display user information matching USERID
+		third frame, row 2, button called "DISPLAY USER" read database and display User information with USERID
+		third frame, row 4, button called "DELETE USER" e widget for USERID. This detetes information and clears the Text widget and USERID entry
+
+	row 1, column 2 of the main frame has a fourth frame inside the main frame. The fourth frame contains
+			fourth frame, row 0, entry widget for USERID
+			First Name, 
+			Last name, 
+			Phone number,
+			Address.
+			fourth frame, row 5, button called "EDIT USER" edits  widget for USERID. Its updates User information and clears the widgets.
+
+	ROW2
+	row 2, column 0 of the main frame has a fifth frame inside the main frame. The fifth frame contains
+		fifth frame, row 0, button widget for opening and reads a .txt file called "webpaylink.txt"
+		and opens the weblink in the .txt file.
+		fifth frame, row 0, column1 button widget that displays a table with all users including USERIDs
+
