@@ -1,16 +1,9 @@
 import sqlite3
 import tkinter as tk
 from tkinter import ttk, messagebox, font as tkfont
-import ttkbootstrap as tb
 from ttkbootstrap import ttk
-from tkinter import messagebox, StringVar, Entry, Button, Label, Frame, Tk
+from tkinter import *
 from ttkbootstrap.constants import *
-import webbrowser
-import random
-
-
-
-
 
 # Create and configure the main application window
 class Application:
@@ -20,6 +13,8 @@ class Application:
         self.root = root
         self.root.title("Guest Management System")
         self.root.geometry("1000x520")
+        
+        
 
         # Setup tabs
         self.tab_control = ttk.Notebook(self.root)
@@ -27,10 +22,10 @@ class Application:
 
     def setup_tabs(self):
         # Define tabs
-        self.search_tab = ttk.Frame(self.tab_control)
-        self.registration_tab = ttk.Frame(self.tab_control)
+        self.search_tab = tk.Frame(self.tab_control)
+        self.registration_tab = tk.Frame(self.tab_control)
         self.update_tab = ttk.Frame(self.tab_control)
-        self.delete_tab = ttk.Frame(self.tab_control)
+        self.delete_tab = tk.Frame(self.tab_control)
         
         # Add tabs to the control
         self.tab_control.add(self.search_tab, text="Search User")
@@ -48,6 +43,33 @@ class Application:
     def setup_search_tab(self):
         
         bold_font = tkfont.Font(family="Ariel", size=12, weight="bold")
+        
+        
+        # Image at the top of the screen
+        self.search_header_image = tk.PhotoImage(file='C:/Users/vluka/OneDrive/Desktop/twegaite/TWEGAITE-INTERNATIONAL-CONVENTION-2025/banner.png')
+        header_label = Label(self.search_tab, image=self.search_header_image)
+        header_label.grid(row=0, column=0, columnspan=2, pady=10)  # Put image in row 0, span across two columns
+
+        # Search user by Last Name or UserID
+        #Label(self.search_tab, text="Search User", font=("Ariel", 15)).grid(row=1, column=0, columnspan=2, pady=15)
+
+        #USERID
+        Label(self.search_tab, text="UserID", font=bold_font, bg="black").grid(row=2, column=0, columnspan=2, padx=0, pady=0)  # Adjust padding as needed
+        self.search_userid = Entry(self.search_tab, font=("Arial", 12))
+        self.search_userid.grid(row=3, column=0, columnspan=2, padx=0, pady=0)
+
+        #LASTNAME
+        Label(self.search_tab, text="Last Name", font=bold_font).grid(row=4, column=0, columnspan=2, padx=0, pady=2)  # Adjust padding as needed
+        self.search_lastname = Entry(self.search_tab, font=("Arial", 12))
+        self.search_lastname.grid(row=5, column=0, columnspan=2, padx=0, pady=0)
+
+        #SEARCH BUTTON
+        search_button = Button(self.search_tab, text="Search", command=self.search_user, width=15)
+        search_button.grid(row=6, column=0, columnspan=2, pady=10, )  # Span across two columns
+
+        # Add search result area
+        self.search_result = Label(self.search_tab, text="")
+        self.search_result.grid(row=7, column=0, columnspan=2, pady=0)
         
         # Image at the top of the screen
         self.search_header_image = tk.PhotoImage(file='C:/Users/vluka/OneDrive/Desktop/twegaite/TWEGAITE-INTERNATIONAL-CONVENTION-2025/banner.png')
