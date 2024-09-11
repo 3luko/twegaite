@@ -166,20 +166,22 @@ class Application:
         phone_number = self.phone_number_entry.get()
         
         if first_name and last_name and address and phone_number:
+            conn = sqlite3.connect('registered.db')
+            cur = conn.cursor()
+            cur.execute('''CREATE TABLE IF NOT EXISTS users
+                            (firstname TEXT NOT NULL, 
+                             lastName TEXT NOT NULL, 
+                             address TEXT, 
+                             phoneNum TEXT)''')
+            
+            cur.execute('''INSERT INTO users (firstName, lastName, address, phoneNum) VALUES (?,?,?,?) ''', (first_name, last_name, address, phone_number))
+            conn.commit()
+            conn.close()
             self.registration_result.config(text="Successful Registration!", fg="green")
         else:
             self.registration_result.config(text="Please fill all fields", fg="Red")
         
-        conn = sqlite3.connect('user_data.db')
-        cursor = conn.cursor()
         
-        user_id = "USR" + str(int(conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]) + 1)
-        cursor.execute("INSERT INTO users (user_id, first_name, last_name, address, phone_number) VALUES (?, ?, ?, ?, ?)",
-                       (user_id, first_name, last_name, address, phone_number))
-        conn.commit()
-        conn.close()
-        
-        messagebox.showinfo("Registration", f"User registered with ID: {user_id}")
 
 if __name__ == "__main__":
     root = Tk()
