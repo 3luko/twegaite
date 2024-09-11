@@ -71,92 +71,63 @@ class Application:
         self.search_result = Label(self.search_tab, text="")
         self.search_result.grid(row=7, column=0, columnspan=2, pady=0)
         
-        # Image at the top of the screen
-        self.search_header_image = tk.PhotoImage(file='C:/Users/vluka/OneDrive/Desktop/twegaite/TWEGAITE-INTERNATIONAL-CONVENTION-2025/banner.png')
-        header_label = Label(self.search_tab, image=self.search_header_image)
-        header_label.grid(row=0, column=0, columnspan=2, pady=10)  # Put image in row 0, span across two columns
+      
 
-        # Search user by Last Name or UserID
-        #Label(self.search_tab, text="Search User", font=("Ariel", 15)).grid(row=1, column=0, columnspan=2, pady=15)
-
-        #USERID
-        Label(self.search_tab, text="UserID", font=bold_font).grid(row=2, column=0, columnspan=2, padx=0, pady=0)  # Adjust padding as needed
-        self.search_userid = Entry(self.search_tab, font=("Arial", 12))
-        self.search_userid.grid(row=3, column=0, columnspan=2, padx=0, pady=0)
-
-        #LASTNAME
-        Label(self.search_tab, text="Last Name", font=bold_font).grid(row=4, column=0, columnspan=2, padx=0, pady=2)  # Adjust padding as needed
-        self.search_lastname = Entry(self.search_tab, font=("Arial", 12))
-        self.search_lastname.grid(row=5, column=0, columnspan=2, padx=0, pady=0)
-
-        search_button = Button(self.search_tab, text="Search", command=self.search_user)
-        search_button.grid(row=6, column=0, columnspan=2, pady=10)  # Span across two columns
-
-        # Add search result area
-        self.search_result = Label(self.search_tab, text="")
-        self.search_result.grid(row=7, column=0, columnspan=2, pady=0)
 
 
     def setup_registration_tab(self):
-        # Image at the top of the screen for the registration tab
-        self.registration_header_image = tk.PhotoImage(file='C:/Users/vluka/OneDrive/Desktop/twegaite/TWEGAITE-INTERNATIONAL-CONVENTION-2025/banner.png')
+        bold_font = tkfont.Font(family="Ariel", size=10, weight="bold")
+        # Image at the top of the screen for the update tab
+        self.registration_header_image = tk.PhotoImage(file=r"C:\Users\vluka\OneDrive\Desktop\TwegaiteConvention\TWEGAITE-INTERNATIONAL-CONVENTION-2025\banner.png")
         header_label = Label(self.registration_tab, image=self.registration_header_image)
-        header_label.grid(row=0, column=0, columnspan=2, pady=10)  # Span the image across two columns at the top
+        header_label.grid(row=0, column=0, columnspan=2, pady=10)  # Image spans two columns
 
-        # Payment options label
-        Label(self.registration_tab, text="Payment Options").grid(row=1, column=0, columnspan=2, pady=10)
+        # Register New User form
+        #Label(self.update_tab, text="Register New User").grid(row=1, column=0, pady=10)
 
-        # CashApp label and entry
-        Label(self.registration_tab, text="CashApp:").grid(row=2, column=0, sticky="e", padx=5)  # Align label to the right
-        self.cashapp_entry = Entry(self.registration_tab)
-        self.cashapp_entry.grid(row=2, column=1, padx=5, pady=5)
+        # First Name label and entry
+        Label(self.registration_tab, text="First Name:", font=bold_font).grid(row=2, column=0, columnspan=2)  # Align label to the right
+        self.first_name_entry = Entry(self.registration_tab, font=("Arial", 8))
+        self.first_name_entry.grid(row=3, column=0, columnspan=2, padx = 0, pady=0)
 
-        # Zelle label and entry
-        Label(self.registration_tab, text="Zelle:").grid(row=3, column=0, sticky="e", padx=5)  # Align label to the right
-        self.zelle_entry = Entry(self.registration_tab)
-        self.zelle_entry.grid(row=3, column=1, padx=5, pady=5)
+        # Last Name label and entry
+        Label(self.registration_tab, text="Last Name:", font=bold_font).grid(row=4, column=0, columnspan=2)
+        self.last_name_entry = Entry(self.registration_tab, font=("Arial", 8))
+        self.last_name_entry.grid(row=5, column=0, columnspan=2)
 
-        # Add other payment options similarly as needed using grid layout
-        # ...
+        # Address label and entry
+        Label(self.registration_tab, text="Address:", font=bold_font).grid(row=6, column=0, columnspan=2, padx=5)
+        self.address_entry = Entry(self.registration_tab, font=("Arial", 8))
+        self.address_entry.grid(row=7, column=0, columnspan=2)
+
+        # Phone Number label and entry
+        Label(self.registration_tab, text="Phone Number:", font=bold_font).grid(row=8, column=0, columnspan=2, padx=5)
+        self.phone_number_entry = Entry(self.registration_tab, font=("Arial", 8))
+        self.phone_number_entry.grid(row=9, column=0, columnspan=2)
+
+        # Register button
+        register_button = Button(self.registration_tab, text="Register", command=self.register_user, width=15)
+        register_button.grid(row=10, column=0, columnspan=2, pady=10)  # Button spans two columns
+        
+        #Registration Result
+        self.registration_result = Label(self.registration_tab, text="")
+        self.registration_result.grid(row=11, column=0, columnspan=2, pady=0)
     
 
 
     def setup_update_tab(self):
         # Image at the top of the screen for the update tab
-        self.update_header_image = tk.PhotoImage(file='C:/Users/vluka/OneDrive/Desktop/twegaite/TWEGAITE-INTERNATIONAL-CONVENTION-2025/banner.png')
+        self.update_header_image = tk.PhotoImage(file=r'C:\Users\vluka\OneDrive\Desktop\TwegaiteConvention\TWEGAITE-INTERNATIONAL-CONVENTION-2025\banner.png')
         header_label = Label(self.update_tab, image=self.update_header_image)
         header_label.grid(row=0, column=0, columnspan=2, pady=10)  # Image spans two columns
 
         # Register New User form
-        Label(self.update_tab, text="Register New User").grid(row=1, column=0, columnspan=2, pady=10)
+        Label(self.update_tab, text="Update User").grid(row=1, column=0, columnspan=2, pady=10)
 
-        # First Name label and entry
-        Label(self.update_tab, text="First Name:").grid(row=2, column=0, sticky="e", padx=5)  # Align label to the right
-        self.first_name_entry = Entry(self.update_tab)
-        self.first_name_entry.grid(row=2, column=1, padx=5, pady=5)
-
-        # Last Name label and entry
-        Label(self.update_tab, text="Last Name:").grid(row=3, column=0, sticky="e", padx=5)
-        self.last_name_entry = Entry(self.update_tab)
-        self.last_name_entry.grid(row=3, column=1, padx=5, pady=5)
-
-        # Address label and entry
-        Label(self.update_tab, text="Address:").grid(row=4, column=0, sticky="e", padx=5)
-        self.address_entry = Entry(self.update_tab)
-        self.address_entry.grid(row=4, column=1, padx=5, pady=5)
-
-        # Phone Number label and entry
-        Label(self.update_tab, text="Phone Number:").grid(row=5, column=0, sticky="e", padx=5)
-        self.phone_number_entry = Entry(self.update_tab)
-        self.phone_number_entry.grid(row=5, column=1, padx=5, pady=5)
-
-        # Register button
-        register_button = Button(self.update_tab, text="Register", command=self.register_user)
-        register_button.grid(row=6, column=0, columnspan=2, pady=10)  # Button spans two columns
-
+        
 
     def setup_delete_tab(self):
-        self.delete_header_image = tk.PhotoImage(file='C:/Users/vluka/OneDrive/Desktop/twegaite/TWEGAITE-INTERNATIONAL-CONVENTION-2025/banner.png')
+        self.delete_header_image = tk.PhotoImage(file=r'C:\Users\vluka\OneDrive\Desktop\TwegaiteConvention\TWEGAITE-INTERNATIONAL-CONVENTION-2025\banner.png')
         header_label = Label(self.delete_tab, image=self.delete_header_image)
         header_label.grid(row=0, column=0, columnspan=2, pady=10)  # Put image in row 0, span across two columns
         # Early bird payments
@@ -194,7 +165,12 @@ class Application:
         address = self.address_entry.get()
         phone_number = self.phone_number_entry.get()
         
-        conn = sqlite3.connect('users.db')
+        if first_name and last_name and address and phone_number:
+            self.registration_result.config(text="Successful Registration!", fg="green")
+        else:
+            self.registration_result.config(text="Please fill all fields", fg="Red")
+        
+        conn = sqlite3.connect('user_data.db')
         cursor = conn.cursor()
         
         user_id = "USR" + str(int(conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]) + 1)
