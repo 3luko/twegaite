@@ -4,9 +4,14 @@ from tkinter import ttk, messagebox, font as tkfont
 from ttkbootstrap import ttk
 from tkinter import *
 from ttkbootstrap.constants import *
+import random
 
+conn = sqlite3.connect('registered.db')
+cur = conn.cursor()
 # Create and configure the main application window
 class Application:
+    
+    
     
     
     def __init__(self, root):
@@ -116,23 +121,29 @@ class Application:
 
 
     def setup_update_tab(self):
+        bold_font = tkfont.Font(family="Ariel", size=12, weight="bold")
         # Image at the top of the screen for the update tab
         self.update_header_image = tk.PhotoImage(file=r'C:\Users\vluka\OneDrive\Desktop\TwegaiteConvention\TWEGAITE-INTERNATIONAL-CONVENTION-2025\banner.png')
         header_label = Label(self.update_tab, image=self.update_header_image)
         header_label.grid(row=0, column=0, columnspan=2, pady=10)  # Image spans two columns
 
         # Register New User form
-        Label(self.update_tab, text="Update User").grid(row=1, column=0, columnspan=2, pady=10)
+        Label(self.update_tab, text="Update User (please enter user ID)", font=bold_font).grid(row=2, column=0, columnspan=2)  # Align label to the right
+        self.delete_userID_entry = Entry(self.update_tab, font=("Arial", 8))
+        self.delete_userID_entry.grid(row=3, column=0, columnspan=2, padx = 0, pady=0)
 
         
 
     def setup_delete_tab(self):
+        bold_font = tkfont.Font(family="Ariel", size=12, weight="bold")
         self.delete_header_image = tk.PhotoImage(file=r'C:\Users\vluka\OneDrive\Desktop\TwegaiteConvention\TWEGAITE-INTERNATIONAL-CONVENTION-2025\banner.png')
         header_label = Label(self.delete_tab, image=self.delete_header_image)
         header_label.grid(row=0, column=0, columnspan=2, pady=10)  # Put image in row 0, span across two columns
-        # Early bird payments
-        Label(self.delete_tab, text="Deleting User").grid(row=1, column=0, columnspan=2, pady=10)
-        
+       
+        #Label(self.delete_tab, text="Deleting User").grid(row=1, column=0, columnspan=2, pady=10)
+        Label(self.delete_tab, text="Deleting User (please enter user ID)", font=bold_font).grid(row=2, column=0, columnspan=2)  # Align label to the right
+        self.userID_entry = Entry(self.delete_tab, font=("Arial", 8))
+        self.userID_entry.grid(row=3, column=0, columnspan=2, padx = 0, pady=0)
         # Add Early Bird payment inputs similarly
         # ...
 
@@ -140,19 +151,18 @@ class Application:
         user_id = self.search_userid.get()
         last_name = self.search_lastname.get()
         
-        conn = sqlite3.connect('users.db')
-        cursor = conn.cursor()
+        
         
         if user_id:
-            cursor.execute("SELECT * FROM users WHERE user_id=?", (user_id,))
+            self.cur.execute("SELECT * FROM base_users WHERE userid=?", (user_id,))
         elif last_name:
-            cursor.execute("SELECT * FROM users WHERE last_name=?", (last_name,))
+            self.cur.execute("SELECT * FROM users WHERE last_name=?", (last_name,))
         else:
             self.search_result.config(text="Please enter UserID or Last Name")
             return
         
-        result = cursor.fetchone()
-        conn.close()
+        result = self.cur.fetchone()
+        
         
         if result:
             self.search_result.config(text=f"User found: {result}")
@@ -166,20 +176,41 @@ class Application:
         phone_number = self.phone_number_entry.get()
         
         if first_name and last_name and address and phone_number:
-            conn = sqlite3.connect('registered.db')
-            cur = conn.cursor()
-            cur.execute('''CREATE TABLE IF NOT EXISTS users
-                            (firstname TEXT NOT NULL, 
-                             lastName TEXT NOT NULL, 
-                             address TEXT, 
-                             phoneNum TEXT)''')
-            
-            cur.execute('''INSERT INTO users (firstName, lastName, address, phoneNum) VALUES (?,?,?,?) ''', (first_name, last_name, address, phone_number))
-            conn.commit()
-            conn.close()
+            self.insert_user(first_name, last_name, address, phone_number)
             self.registration_result.config(text="Successful Registration!", fg="green")
+            
+            self.first_name_entry.delete(0, END)
+            self.last_name_entry.delete(0, END)
+            self.address_entry.delete(0, END)
+            self.phone_number_entry.delete(0, END)
         else:
             self.registration_result.config(text="Please fill all fields", fg="Red")
+            
+    def user_id_exists(self,user_id):
+        cur.execute("SELECT userid FROM base_users WHERE userid = ?", (user_id,))
+        result = cur.fetchone()
+        return result is not None
+        
+    def insert_user(self,first, last, address, phone):
+        cur.execute('''CREATE TABLE IF NOT EXISTS base_users
+                        (userid INTEGER PRIMARY KEY,
+                         firstname TEXT NOT NULL, 
+                         lastname TEXT NOT NULL, 
+                         address TEXT, 
+                         phonenum TEXT)''')
+            
+        cur.execute('''INSERT INTO base_users (userid, firstname, lastname, address, phonenum) VALUES (?,?,?,?,?) ''', (self.generate_unique_user_id(), first, last, address, phone))
+        conn.commit()
+                   
+    def generate_unique_user_id(self):
+        while True:
+            randomUser = random.randint(1000, 9999)
+            if not self.user_id_exists(randomUser):
+                return randomUser
+
+
+            
+            
         
         
 
@@ -187,3 +218,5 @@ if __name__ == "__main__":
     root = Tk()
     app = Application(root)
     root.mainloop()
+    conn.close()
+    
