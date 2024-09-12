@@ -1,0 +1,83 @@
+START
+
+DEFINE function Application:
+    INITIALIZE database connection and cursor
+    INITIALIZE main application window
+    CONFIGURE window properties (title, size)
+    INITIALIZE tabs (search, registration, update, delete)
+    CALL setup_tabs()
+
+DEFINE function setup_tabs:
+    CREATE tabs for search, registration, update, delete
+    ADD tabs to main window
+    CALL setup functions for each tab
+
+DEFINE function setup_search_tab:
+    SET font style for labels
+    LOAD and display header image for search tab
+    ADD labels and entry fields for UserID and Last Name
+    ADD search button with command to call search_user()
+    ADD label for displaying search results
+
+DEFINE function setup_registration_tab:
+    SET font style for labels
+    LOAD and display header image for registration tab
+    ADD labels and entry fields for First Name, Last Name, Address, and Phone Number
+    ADD register button with command to call register_user()
+    ADD label for displaying registration results
+
+DEFINE function setup_update_tab:
+    SET font style for labels
+    LOAD and display header image for update tab
+    ADD label and entry field for UserID to update
+
+DEFINE function setup_delete_tab:
+    SET font style for labels
+    LOAD and display header image for delete tab
+    ADD label and entry field for UserID to delete
+    ADD button to trigger deletion
+
+DEFINE function search_user:
+    GET UserID and Last Name from entry fields
+    IF UserID is provided:
+        QUERY database for user with UserID
+    ELSE IF Last Name is provided:
+        QUERY database for user with Last Name
+    ELSE:
+        DISPLAY message to enter either UserID or Last Name
+    IF user is found:
+        DISPLAY user details
+    ELSE:
+        DISPLAY no user found message
+
+DEFINE function register_user:
+    GET First Name, Last Name, Address, and Phone Number from entry fields
+    IF all fields are filled:
+        CALL insert_user() to add new user to database
+        DISPLAY success message
+        CLEAR entry fields
+    ELSE:
+        DISPLAY message to fill all fields
+
+DEFINE function user_id_exists(user_id):
+    QUERY database to check if UserID exists
+    RETURN TRUE if UserID exists, FALSE otherwise
+
+DEFINE function insert_user(first, last, address, phone):
+    CREATE table if not exists in database
+    GENERATE a unique UserID
+    INSERT user details into the database with generated UserID
+    COMMIT changes to database
+
+DEFINE function generate_unique_user_id:
+    WHILE TRUE:
+        GENERATE random UserID
+        IF UserID does not exist in database:
+            RETURN UserID
+
+INITIALIZE main application window
+CREATE Application object
+START application main loop
+CLOSE database connection after main loop ends
+
+END
