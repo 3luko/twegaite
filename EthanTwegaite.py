@@ -117,7 +117,13 @@ class Application:
         self.update_result = ttk.Label(self.update_tab, text="")
         self.update_result.grid(row=6, column=0, columnspan=2, pady=5)
         
-        #After clicked it will first check if the user id is in the table.
+        #If user is found it should show a form with data of that user_id
+        #free to be changed by the user. 
+        
+        #After changes are made, it will ask you to confirm the changes
+        #it will show an alert saying "are you sure?"
+        #If user selects they are sure it will update that user information in the database.
+        
         
             
 
@@ -135,6 +141,10 @@ class Application:
         ttk.Label(self.delete_tab, text="Delete User (please enter user ID)", font=bold_font).grid(row=1, column=0, padx=5, pady=5, sticky=W)
         self.delete_userID_entry = ttk.Entry(self.delete_tab, font=("Arial", 10), width=30)
         self.delete_userID_entry.grid(row=1, column=1, padx=5, pady=5)
+        
+        #Button to delete the user
+        delete_button = ttk.Button(self.delete_tab, text="Delete User", command=None, width=15, bootstyle=DANGER)
+        delete_button.grid(row=1, column=1, pady=10, sticky=E)
 
     def search_user(self):
         user_id = self.search_userid.get()
