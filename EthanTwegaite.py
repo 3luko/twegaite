@@ -49,7 +49,7 @@ class Application():
         header_label.grid(row=0, column=0, columnspan=2, pady=10)
 
         # Search user by Last Name or UserID
-        ttk.Label(self.search_tab, text="UserID", font=bold_font).grid(row=1, column=0, padx=5, pady=5, sticky=W)
+        ttk.Label(self.search_tab, text="Search User (please enter user ID)", font=bold_font).grid(row=1, column=0, padx=5, pady=5, sticky=W)
         self.search_userid = ttk.Entry(self.search_tab, font=("Arial", 12), width=30)
         self.search_userid.grid(row=1, column=1, padx=5, pady=5)
 
@@ -122,12 +122,12 @@ class Application():
         self.update_userID_entry = ttk.Entry(self.update_tab, font=("Arial", 10), width=30)
         self.update_userID_entry.grid(row=1, column=1, padx=5, pady=5)
         
-        update_button = ttk.Button(self.update_tab, text="Update User", command=lambda: self.update_user(self.update_userID_entry.get()), width=15, bootstyle=PRIMARY)
+        update_button = ttk.Button(self.update_tab, text="Update User", command=self.update_user, width=15, bootstyle=PRIMARY)
         update_button.grid(row=1, column=1, pady=10, sticky=E)
         
         #IF the user ID doesn't exist in the table, show an error.
-        self.update_result = ttk.Label(self.update_tab, text="")
-        self.update_result.grid(row=6, column=0, columnspan=2, pady=5)
+        # self.update_result = ttk.Label(self.update_tab, text="")
+        # self.update_result.grid(row=6, column=0, columnspan=2, pady=5)
         
         #If user is found it should show a form with data of that user_id
         #free to be changed by the user. 
@@ -135,6 +135,65 @@ class Application():
         #After changes are made, it will ask you to confirm the changes
         #it will show an alert saying "are you sure?"
         #If user selects they are sure it will update that user information in the database.
+        
+        #Labels and entries for user data update form (initially hidden)
+        self.update_fields = {}
+        self.update_entries = {}
+        
+        self.update_result = ttk.Label(self.update_tab, text="", bootstyle=DANGER)
+        self.update_result.grid(row=2, column=0, padx=5, pady=5, sticky=W)
+        
+        
+        
+        # Add update fields (First Name, Last Name, Address, Phone Number)
+        #if self.user_id_exists(self.update_userID_entry.get()):
+            
+        fields = ['First Name', 'Last Name', 'Address', 'Phone Number']
+        for i, field in enumerate(fields, start=3):
+            #Creating the labels of the input fields
+            label = ttk.Label(self.update_tab, text=field + ":", font=bold_font)
+            entry = ttk.Entry(self.update_tab, font=("Arial", 10), width=30)
+            
+            label.grid(row=i, column=0, padx=5, pady=5, sticky=W)
+            entry.grid(row=i, column=1, padx=5, pady=5)
+            
+            self.update_fields[field] = label
+            self.update_entries[field] = entry
+            
+            label.grid_remove()
+            entry.grid_remove()
+        
+        
+        self.cancel_button = ttk.Button(self.update_tab, text="Cancel", command=self.cancel_update, width=15, bootstyle=PRIMARY)
+        self.cancel_button.grid(row=7, column=1, pady=5)
+        self.cancel_button.grid_remove()
+        
+        self.confirm_button = ttk.Button(self.update_tab, text="Confirm", command=self.confirm_update, width=15, bootstyle=SUCCESS)
+        self.confirm_button.grid(row=8, column=1, pady=5)
+        self.confirm_button.grid_remove()
+            
+        # self.update_result = ttk.Label(self.search_tab, text="User Not Found", bootstyle=DANGER)
+        # self.search_result.grid(row=2, column=0, padx=5, pady=5, sticky=W)
+            
+            
+                
+        
+        # fields = ['First Name', 'Last Name', 'Address', 'Phone Number']
+        # for i, field in enumerate(fields, start=2):
+        #     #Creating the labels of the input fields
+        #     label = ttk.Label(self.update_tab, text=field + ":", font=bold_font)
+        #     entry = ttk.Entry(self.update_tab, font=("Arial", 10), width=30)
+            
+        #     label.grid(row=i, column=0, padx=5, pady=5, sticky=W)
+        #     entry.grid(row=i, column=1, padx=5, pady=5)
+            
+        #     self.update_fields[field] = label
+        #     self.update_entries[field] = entry
+            
+        #     label.grid_remove()
+        #     entry.grid_remove()
+        
+        
         
         
             
@@ -160,6 +219,7 @@ class Application():
 
     def search_user(self):
         user_id = self.search_userid.get()
+        self.search_userid.delete(0, tk.END)
 
         if user_id:
             cur.execute("SELECT * FROM base_users WHERE userid=?", (user_id,))
@@ -210,14 +270,82 @@ class Application():
                     (user_id, first_name, last_name, address, phone_number))
         conn.commit()
         
-    def update_user(self, user_id):
+    def update_user(self):
+        user_id = self.update_userID_entry.get()
+        for entry in self.update_entries.values():
+            entry.delete(0,tk.END)    
+        
+        self.update_result.config(text="")
+        self.update_entries['First Name'].config(text="check")
+        self.update_entries['Last Name'].insert(0, "")
+        self.update_entries['Address'].insert(0, "")
+        self.update_entries['Phone Number'].insert(0, "")
+        
+        for label in self.update_fields.values():
+            label.grid_remove()
+        for entry in self.update_entries.values():
+            entry.grid_remove()
+        
+        self.update_userID_entry.delete(0,tk.END)
+        
+        
+        
+        #If the user tried to click the button and there isn't any input
         if not user_id:
             self.update_result.config(text="Please enter a user ID", bootstyle=DANGER)
             return 
+        #If the ID the user inputted isn't in the database it will return this 
         if not self.user_id_exists(user_id):
-            self.update_result.config(text="User doesn't exist inside database", bootstyle=DANGER)
+            self.update_result.config(text="User does not exist", bootstyle=DANGER)
+            return 
+        #Found the user
         else:
-            self.update_result.config(text="User exists in database", bootstyle=SUCCESS)
+            for label in self.update_fields.values():
+                label.grid()
+            for entry in self.update_entries.values():
+                entry.grid()
+            cur.execute("SELECT * FROM base_users WHERE userid=?", (user_id,))
+            result = cur.fetchone()
+            userid, firstName, lastname, address, phoneNumber = result
+            if result:
+                self.update_entries['First Name'].insert(0, firstName)
+                self.update_entries['Last Name'].insert(0, lastname)
+                self.update_entries['Address'].insert(0, address)
+                self.update_entries['Phone Number'].insert(0, phoneNumber)
+            
+            self.confirm_button.grid()
+            self.cancel_button.grid()
+            
+        
+        
+                
+    def cancel_update(self):
+        pass
+        
+    
+    def confirm_update(self):
+        cur.execute("UPDATE base_users SET firstname = ?, lastname = ?, address = ?, phonenum = ? WHERE userid = ?",
+                    ())
+                    
+        conn.commit()
+        
+        #Clearing inputs after confirmation
+        for entry in self.update_entries.values():
+            entry.delete(0,tk.END)
+            
+        self.update_userID_entry.delete(0,tk.END)
+            
+        #hiding buttons and labels
+        self.confirm_button.grid_remove()
+        self.cancel_button.grid_remove()
+        for label in self.update_fields.values():
+            label.grid_remove()
+        for entry in self.update_entries.values():
+            entry.grid_remove
+        
+        
+        
+            
 
 # Initialize the main application window
 root = ttk.Window(themename="cosmo")  # Use a ttkbootstrap window for theming
