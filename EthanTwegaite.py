@@ -1,14 +1,17 @@
 import sqlite3
+import tkinter as tk
 import ttkbootstrap as ttk
 from ttkbootstrap.constants import *
 import random
+
 
 conn = sqlite3.connect('registered.db')
 cur = conn.cursor()
 
 # Create and configure the main application window
-class Application:
+class Application():
     def __init__(self, root):
+        
         self.root = root
         self.root.title("Guest Management System")
         self.root.geometry("1000x520")
@@ -50,19 +53,28 @@ class Application:
         self.search_userid = ttk.Entry(self.search_tab, font=("Arial", 12), width=30)
         self.search_userid.grid(row=1, column=1, padx=5, pady=5)
 
-        ttk.Label(self.search_tab, text="Last Name", font=bold_font).grid(row=2, column=0, padx=5, pady=5, sticky=W)
-        self.search_lastname = ttk.Entry(self.search_tab, font=("Arial", 12), width=30)
-        self.search_lastname.grid(row=2, column=1, padx=5, pady=5)
+        # ttk.Label(self.search_tab, text="Last Name", font=bold_font).grid(row=2, column=0, padx=5, pady=5, sticky=W)
+        # self.search_lastname = ttk.Entry(self.search_tab, font=("Arial", 12), width=30)
+        # self.search_lastname.grid(row=2, column=1, padx=5, pady=5)
 
         search_button = ttk.Button(self.search_tab, text="Search", command=self.search_user, width=15, bootstyle=PRIMARY)
-        search_button.grid(row=3, column=1, pady=10, sticky=E)
+        search_button.grid(row=1, column=1, pady=10, sticky=E)
 
         # Add search result area
         self.search_result = ttk.Label(self.search_tab, text="")
-        self.search_result.grid(row=4, column=0, columnspan=2, pady=5)
+        self.search_result.grid(row=5, column=0, padx=5, pady=5, sticky=W)
+        
+        self.search_name = ttk.Label(self.search_tab, text="")
+        self.search_name.grid(row=5, column=0, padx=5, pady=5, sticky=W)
+        
+        self.search_address = ttk.Label(self.search_tab, text="")
+        self.search_address.grid(row=6, column=0, padx=5, pady=5, sticky=W)
+        
+        self.search_phone = ttk.Label(self.search_tab, text="")
+        self.search_phone.grid(row=7, column=0, padx=5, pady=5, sticky=W)
 
     def setup_registration_tab(self):
-        bold_font = ("Ariel", 10, "bold")
+        bold_font = ("Ariel", 12, "bold")
 
         # Image at the top of the screen for the update tab
         self.registration_header_image = ttk.PhotoImage(file=r"C:\Users\vluka\OneDrive\Desktop\TwegaiteConvention\TWEGAITE-INTERNATIONAL-CONVENTION-2025\banner.png")
@@ -148,19 +160,20 @@ class Application:
 
     def search_user(self):
         user_id = self.search_userid.get()
-        last_name = self.search_lastname.get()
 
         if user_id:
             cur.execute("SELECT * FROM base_users WHERE userid=?", (user_id,))
-        elif last_name:
-            cur.execute("SELECT * FROM base_users WHERE lastname=?", (last_name,))
         else:
             self.search_result.config(text="Please enter UserID or Last Name", bootstyle=DANGER)
             return
 
         result = cur.fetchone()
+        userid, firstName, lastname, address, phoneNumber = result
         if result:
-            self.search_result.config(text=f"User found: {result}", bootstyle=SUCCESS)
+            self.search_result.config(text=f"User found", bootstyle=SUCCESS)
+            self.search_name.config(text=f"{firstName} {lastname}")
+            self.search_address.config(text=f"{address}")
+            self.search_phone.config(text=f"{phoneNumber}")
         else:
             self.search_result.config(text="No user found", bootstyle=WARNING)
 
@@ -181,6 +194,7 @@ class Application:
             self.phone_number_entry.delete(0, 'end')
         else:
             self.registration_result.config(text="Please fill all fields", bootstyle=DANGER)
+            
 
     def user_id_exists(self, user_id):
         cur.execute("SELECT userid FROM base_users WHERE userid = ?", (user_id,))
@@ -197,6 +211,9 @@ class Application:
         conn.commit()
         
     def update_user(self, user_id):
+        if not user_id:
+            self.update_result.config(text="Please enter a user ID", bootstyle=DANGER)
+            return 
         if not self.user_id_exists(user_id):
             self.update_result.config(text="User doesn't exist inside database", bootstyle=DANGER)
         else:
