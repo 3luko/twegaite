@@ -125,28 +125,11 @@ class Application():
         update_button = ttk.Button(self.update_tab, text="Update User", command=self.update_user, width=15, bootstyle=PRIMARY)
         update_button.grid(row=1, column=1, pady=10, sticky=E)
         
-        #IF the user ID doesn't exist in the table, show an error.
-        # self.update_result = ttk.Label(self.update_tab, text="")
-        # self.update_result.grid(row=6, column=0, columnspan=2, pady=5)
-        
-        #If user is found it should show a form with data of that user_id
-        #free to be changed by the user. 
-        
-        #After changes are made, it will ask you to confirm the changes
-        #it will show an alert saying "are you sure?"
-        #If user selects they are sure it will update that user information in the database.
-        
-        #Labels and entries for user data update form (initially hidden)
         self.update_fields = {}
         self.update_entries = {}
         
         self.update_result = ttk.Label(self.update_tab, text="", bootstyle=DANGER)
         self.update_result.grid(row=2, column=0, padx=5, pady=5, sticky=W)
-        
-        
-        
-        # Add update fields (First Name, Last Name, Address, Phone Number)
-        #if self.user_id_exists(self.update_userID_entry.get()):
             
         fields = ['First Name', 'Last Name', 'Address', 'Phone Number']
         for i, field in enumerate(fields, start=3):
@@ -276,7 +259,7 @@ class Application():
             entry.delete(0,tk.END)    
         
         self.update_result.config(text="")
-        self.update_entries['First Name'].config(text="check")
+        self.update_entries['First Name'].insert(0,"")
         self.update_entries['Last Name'].insert(0, "")
         self.update_entries['Address'].insert(0, "")
         self.update_entries['Phone Number'].insert(0, "")
@@ -315,17 +298,31 @@ class Application():
             
             self.confirm_button.grid()
             self.cancel_button.grid()
-            
-        
-        
+
                 
     def cancel_update(self):
-        pass
+        print("cancel button")
+        #Clearing inputs after confirmation
+        for entry in self.update_entries.values():
+            entry.delete(0,tk.END)
+            entry.grid_remove()
+        for fields in self.update_fields.values():
+            fields.grid_remove()
+            
+        self.confirm_button.grid_remove()
+        self.cancel_button.grid_remove()
+            
+            
+        self.update_userID_entry.delete(0, tk.END)
         
     
     def confirm_update(self):
+        
         cur.execute("UPDATE base_users SET firstname = ?, lastname = ?, address = ?, phonenum = ? WHERE userid = ?",
-                    ())
+                    (self.update_entries['First Name'].get(),
+                     self.update_entries['Last Name'].get(),
+                     self.update_entries['Address'].get(),
+                     self.update_entries['Phone Number'].get()))
                     
         conn.commit()
         
@@ -341,7 +338,7 @@ class Application():
         for label in self.update_fields.values():
             label.grid_remove()
         for entry in self.update_entries.values():
-            entry.grid_remove
+            entry.grid_remove()
         
         
         

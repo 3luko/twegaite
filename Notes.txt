@@ -1,0 +1,12 @@
+Write in python.
+GUI framework ttkbootstrap.
+
+Simple UI for target group of 45-65.
+Keep tabs separated for better understandability for the users
+Option to search for userID within an SQLite database.
+Tab for people to pay using the provided options of payment, CashApp, Zelle, etc. 
+Tab to check for an already registered user. Can search for that user using either their Last name or their UserID which would be randomly and uniquely assigned upon registration.
+Tab for Early bird payments as well.
+Tab for registration as well
+Have input boxes for all the inputs (first names, last names, addresses, phone number etc.) For the UserID do not allow it to be tampered with unless it is by the developer, so keep it out of the UI.
+
