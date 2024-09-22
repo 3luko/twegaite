@@ -268,7 +268,7 @@ class Application():
             label.grid_remove()
         for entry in self.update_entries.values():
             entry.grid_remove()
-        
+        self.current_ID = user_id
         self.update_userID_entry.delete(0,tk.END)
         
         
@@ -317,12 +317,12 @@ class Application():
         
     
     def confirm_update(self):
-        
         cur.execute("UPDATE base_users SET firstname = ?, lastname = ?, address = ?, phonenum = ? WHERE userid = ?",
                     (self.update_entries['First Name'].get(),
                      self.update_entries['Last Name'].get(),
                      self.update_entries['Address'].get(),
-                     self.update_entries['Phone Number'].get()))
+                     self.update_entries['Phone Number'].get(),
+                     self.current_ID))
                     
         conn.commit()
         
@@ -340,7 +340,19 @@ class Application():
         for entry in self.update_entries.values():
             entry.grid_remove()
         
+        self.update_result.config(text="User successfully updated!", bootstyle=SUCCESS)
         
+    #when a proper 
+    def delete_user(self):
+        pass
+        
+    
+    def confirm_delete_user(self):
+        pass
+    
+    def cancel_delete_user(self):
+        pass
+    
         
             
 
